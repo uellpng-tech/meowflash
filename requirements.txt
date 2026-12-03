@@ -1,3 +1,4 @@
 pyudev
 Pillow
 matplotlib
+WMI

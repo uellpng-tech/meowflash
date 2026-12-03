@@ -1,11 +1,6 @@
-import sys
-import pyudev
 import time
 import threading
 from src.meowflash import interface
-             
-context = pyudev.Context()
-loop = threading.Event()
 
 def close():
     loop.set()
@@ -13,6 +8,13 @@ def close():
 pendrives = []
 
 def monitor_usb():
+    global loop
+    import pyudev
+
+
+    context = pyudev.Context()
+    loop = threading.Event()
+
     monitor = pyudev.Monitor.from_netlink(context)
     monitor.filter_by('block')
 
@@ -93,4 +95,7 @@ def monitor_usb():
 
                print(pendrives)
 
-                             
+def monitor_usb_WMI():
+       import wmi
+
+       loop = threading.Event()
